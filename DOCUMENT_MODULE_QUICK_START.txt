@@ -1,0 +1,53 @@
+========================================
+DOCUMENT MODULE - QUICK START
+========================================
+
+SETUP (One Time):
+1. cd backend
+2. python create_migration.py
+3. alembic upgrade head
+4. python run.py
+
+BACKEND API:
+POST   /api/v1/documents/upload    → Upload file
+GET    /api/v1/documents            → List documents
+GET    /api/v1/documents/{id}       → Get document
+DELETE /api/v1/documents/{id}       → Delete document
+
+FRONTEND:
+http://localhost:3000/documents
+
+FEATURES:
+✅ Drag-and-drop upload
+✅ Multiple file support
+✅ Progress tracking
+✅ Search documents
+✅ Delete documents
+✅ View metadata
+
+SUPPORTED FILES:
+PDF, DOCX, XLSX, PNG, JPG, JPEG
+Max Size: 100MB
+
+STORAGE:
+uploads/storage/uploads/YYYY/MM/filename.ext
+
+DATABASE TABLE:
+documents (
+  id, original_filename, stored_filename,
+  file_type, file_size, storage_path,
+  upload_status, created_at, updated_at
+)
+
+STATUS VALUES:
+- UPLOADING: Upload in progress
+- UPLOADED: Successfully uploaded
+- FAILED: Upload failed
+
+TEST UPLOAD:
+curl -X POST "http://localhost:8000/api/v1/documents/upload" \
+  -F "file=@test.pdf"
+
+========================================
+STATUS: ✅ READY TO USE
+========================================
